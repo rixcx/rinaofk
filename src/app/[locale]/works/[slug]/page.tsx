@@ -7,6 +7,7 @@ import { useTranslations } from 'next-intl';
 import { useParams } from 'next/navigation'
 
 import Image from "next/image";
+import Link from 'next/link'
 
 import { Button } from '@/components/elements/button/button';
 
@@ -92,6 +93,31 @@ export default function WorkPage() {
             <div css={detail_txt}>
               <h3>{t('pointTitle01')}</h3>
               <p>{t('pointText01')}</p>
+              {url === 'languagecabclub' && (
+                <Link
+                  href="https://app.notion.com/p/158c49d413c9805abf61cffd151ddb43?v=de5058a107d9442c90e52e28471535fc"
+                  css={notionlink}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <span>Notion</span>
+                  <svg
+                    width="14"
+                    height="14"
+                    viewBox="0 0 14 14"
+                    fill="none"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M5 2H2V12H12V9M8 2H12V6M12 2L6 8"
+                      stroke="currentColor"
+                      strokeWidth="1.5"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                  </svg>
+                </Link>
+              )}
             </div>
             <div css={detail_img}>
               <Image
@@ -235,6 +261,15 @@ const noline = css`
   &::after {
     background: var(--color-gray-dark);
   }
+`
+const notionlink = css`
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 16px;
+  padding-bottom: 3px;
+  border-bottom: 1px solid currentColor;
+  line-height: 1em;
 `
 const detail = css`
   margin-bottom: 160px;
