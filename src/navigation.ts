@@ -1,9 +1,10 @@
-import { createLocalizedPathnamesNavigation } from 'next-intl/navigation'
-import { locales, pathnames, localePrefix } from '@/config'
+import {createNavigation} from 'next-intl/navigation';
+import {locales, pathnames, localePrefix, defaultLocale} from '@/config';
 
 export const {Link, redirect, usePathname, useRouter} =
-  createLocalizedPathnamesNavigation({
+  createNavigation({
     locales,
+    defaultLocale,
     pathnames,
     localePrefix
-  })
+  });

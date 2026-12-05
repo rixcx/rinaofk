@@ -1,3 +1,4 @@
+import { use } from "react";
 import { NextIntlClientProvider, useMessages } from 'next-intl';
 import { Ubuntu } from "next/font/google";
 
@@ -10,20 +11,34 @@ import '@/app/[locale]/common/root.css';
 import Header from '@/components/header/header';
 import Footer from '@/components/footer/footer';
 
+export const instant = false;
+
 const ubuntu = Ubuntu({
   weight: ['300','400','500','700'],
   subsets: ['latin'],
 })
 
-export default function LocaleLayout({
-  children,
-  params: {locale}
-}: {
-  children: React.ReactNode;
-  params: {locale: string};
-}) {
+export function generateStaticParams() {
+  return [{ locale: 'ja' }, { locale: 'en' }];
+}
 
-const messages = useMessages();
+export default function LocaleLayout(
+  props: {
+    children: React.ReactNode;
+    params: Promise<{locale: string}>;
+  }
+) {
+  const params = use(props.params);
+
+  const {
+    locale
+  } = params;
+
+  const {
+    children
+  } = props;
+
+  const messages = useMessages();
 
   return (
   <>
