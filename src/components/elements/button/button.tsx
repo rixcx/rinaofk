@@ -73,4 +73,12 @@ const styles = {
       background-color: var(--color-white);
     }
   `,
+
+  inactive : css`
+    ${base}
+    color: var(--color-gray-dark);
+    border: 2px solid var(--color-gray-dark);
+    pointer-events: none;
+    cursor: default;
+  `
 }

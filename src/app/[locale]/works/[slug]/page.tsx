@@ -66,7 +66,17 @@ export default function WorkPage() {
               </dd>
             </div>
           </dl>
-          { worklink && (
+          { worklink && url === 'pre_portfolio' ? (
+          <>
+            <p css={nolonger}>*This work is no longer available.</p>
+            <Button
+                  type="inactive"
+                  link=""
+                  css={[link, noline]}
+              >See this project</Button>
+           </>
+          ) :
+          ( worklink && (
                 <Button
                   type="borderd"
                   link={work.workLink}
@@ -74,7 +84,7 @@ export default function WorkPage() {
                   target
               >See this project</Button>
             )
-          }
+          )}
         </section>
         
         <section css={detail}>
@@ -180,6 +190,11 @@ const specifics = css`
     }
   }
 `
+const nolonger =  css`
+  margin-bottom: 16px;
+  font-style: italic;
+  color: var(--color-gray-dark);
+`
 const link = css`
   position: relative;
   padding: 17px 80px 17px 60px;
@@ -213,6 +228,12 @@ const link = css`
     &::after{
       right:16px;
     }
+  }
+`
+const noline = css`
+  &::before,
+  &::after {
+    background: var(--color-gray-dark);
   }
 `
 const detail = css`
