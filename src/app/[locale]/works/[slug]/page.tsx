@@ -19,9 +19,19 @@ const Works: WorksInterface = JsonData.Works //worksのデータを型指定し�
 export default function WorkPage() {
 
   const params = useParams()
-  const url: string | string[] = params.slug
-  const t = useTranslations('Works.'+ url);
+  const slug = params.slug
+
+  if (typeof slug !== 'string') {
+    return null
+  }
+
+  const url: string = slug
+  const t = useTranslations('Works.' + url);
   const work = Works[url as keyof typeof Works]
+
+  if (!work) {
+    return null
+  }
   
   const worklink = work.workLink;
 

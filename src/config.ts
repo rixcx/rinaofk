@@ -7,7 +7,8 @@ export const pathnames = {
 }
 
 // Use the default: `always`
-export const localePrefix = 'as-needed' // https://next-intl-docs.vercel.app/docs/routing/middleware#locale-prefix
+export const localePrefix = 'as-needed';
+export const defaultLocale = 'en' as const;
 
 export const localeNames = {
   en: 'EN',
