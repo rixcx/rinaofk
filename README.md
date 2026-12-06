@@ -1,6 +1,6 @@
 # rinaofk
 
-This is my portfolio site:)
+This is my portfolio site:D
 
 [rinaofk.com](https://rinaofk.com)
 
